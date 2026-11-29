@@ -85,3 +85,7 @@ def load_track_3():
         Checkpoint(460, 510, 20, 190, 18), 
     ]
     return Track("assets/Z_RaceTrack3.png", checkpoints, start_pos = (550, 625), start_angle = math.pi / 2, name = "Z_RaceTrack3")
+
+def load_FinalRace():
+    checkpoints = []
+    return Track("assets/Z_FinalRaceTrack.png", checkpoints, start_pos = (200, 650), start_angle = 0, name = "Z_FinalRaceTrack")

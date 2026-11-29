@@ -63,7 +63,7 @@ class Car:
         rotated = pygame.transform.rotozoom(self.surf, -math.degrees(self.angle), 1)
         rect = rotated.get_rect(center = (self.x, self.y))
         screen.blit(rotated, rect)
-        self.sensor.draw(screen)
+        #self.sensor.draw(screen)
 
     def check_for_collision(self, track_mask):
         rotated = pygame.transform.rotozoom(self.surf, -math.degrees(self.angle), 1)
@@ -87,5 +87,10 @@ class Car:
                     self.checkpoint_reached = checkpoint.id
                     self.steps_without_progress = 0
                     self.steps_at_last_checkpoint = self.steps_taken
-                elif checkpoint.id < self.checkpoint_reached:
+                elif checkpoint.id < self.checkpoint_reached or (
+                    self.checkpoint_reached == 1 and checkpoint.id == total_checkpoints
+                ):
                     self.reverse_hits += 1
+                    self.is_alive = False
+                    self.speed = 0
+                    return

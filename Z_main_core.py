@@ -45,10 +45,10 @@ def build_tracks(choices):
         raise ValueError("ACTIVE_TRACKS cannot be empty.")
     return tracks
 
-def prepare_elements_for_track(models, track):
+def prepare_elements_for_track(models, track, spatial_jitter = True):
     for model in models:
         for element in model.elements:
-            element.reset_for_track(track)
+            element.reset_for_track(track, spatial_jitter)
 
 def update_all_cars(models):
     for model in models:
