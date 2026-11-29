@@ -1,17 +1,15 @@
 import pygame
 import sys
-from Z_tracks import load_track_1
+from Z_tracks import load_track_1, load_track_2
 from Z_model_DW_nn import DWNNModel
 
 pygame.init()
 
-pygame.init()
-
 WIDTH, HEIGHT = 1080, 720
-TURNING_POWER = 2.5
+TURNING_POWER = 1 #default should be 2.5
 FPS = 60
 N_PER_MODEL = 300
-STEPS = 1000
+STEPS = 2000
 GENERATIONS = 15
 
 # choose which models should race/train together
@@ -83,6 +81,10 @@ def train(duration, models, track, screen, clock):
                 pygame.quit()
                 sys.exit()
 
+        #checking for coordinates
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                print(pygame.mouse.get_pos())
+
         update_all_cars(models)
         check_for_car_collisions(models, track)
 
@@ -106,16 +108,16 @@ def main():
     pygame.display.set_caption("Multi-Model Race & Training")
     clock = pygame.time.Clock()
 
-    track = load_track_1()
+    track1 = load_track_2()
     models = build_models(ACTIVE_MODELS)
 
     for model in models:
-        model.elements = model.generate_population(track)
+        model.elements = model.generate_population(track1)
 
     for generation in range(GENERATIONS):
-        train(STEPS, models, track, screen, clock)
+        train(STEPS, models, track1, screen, clock)
         for model in models:
-            model.elements = model.evolve_population(model.elements, track)
+            model.elements = model.evolve_population(model.elements, track1)
         print(f"Finished generation {generation + 1}/{GENERATIONS}")
 
     pygame.quit()

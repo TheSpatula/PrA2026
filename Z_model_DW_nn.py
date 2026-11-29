@@ -49,8 +49,6 @@ class DWNNElement:
         out = self._feed_forward(h2, self.hidden2_weights, self.hidden2_biases)
         return int(np.argmax(out))
 
-        return int(np.argmax(self.output))
-
     def breed(self, partner, hidden_neurons, start_pos = (50, 479), start_angle = 0, color = "WHITE"):
         child = DWNNElement(
             hidden_neurons,
@@ -93,7 +91,7 @@ class DWNNModel:
         ]
 
     def _fitness(self, element):
-        return (element.car.lap_count * 25) + element.car.checkpoint_reached
+            return ((element.car.lap_count * 25) + element.car.checkpoint_reached) ** 1.5
 
     def evolve_population(self, elements, track):
         breeding_pool = []
@@ -105,6 +103,7 @@ class DWNNModel:
 
         if not breeding_pool:
             return self.generate_population(track)
+        print(f"breeding pool size: {len(breeding_pool)}")
 
         next_gen = []
         for _ in range(self.population_size):
@@ -119,5 +118,6 @@ class DWNNModel:
             )
             child.mutate()
             next_gen.append(child)
+        print(f"next gen size: {len(next_gen)}")
 
         return next_gen
