@@ -24,10 +24,14 @@ class Car:
 
         self.sensor = Sensor(self, ray_count = ray_count)
 
+        # Neutral race components available to any model
         self.checkpoint_reached = 0
         self.lap_count = 0
+        self.reverse_hits = 0
 
-        self.steps_without_progress = 0 #time passed without progressing one checkpoint
+        self.steps_without_progress = 0
+        self.steps_taken = 0
+        self.steps_at_last_checkpoint = 0
         self.is_alive = True
 
 
@@ -71,13 +75,17 @@ class Car:
         return False
 
     def checkpoint_check(self, checkpoints):
+        total_checkpoints = len(checkpoints)
         for checkpoint in checkpoints:
             if self.rect.colliderect(checkpoint.rect):
-                if checkpoint.id == 1 and self.checkpoint_reached == len(checkpoints):
+                if checkpoint.id == 1 and self.checkpoint_reached == total_checkpoints:
                     self.lap_count += 1
                     self.checkpoint_reached = 1
-                    self.steps_without_progress = 0 #reset
-                    #print(f"lap count: {self.lap_count}")
+                    self.steps_without_progress = 0
+                    self.steps_at_last_checkpoint = self.steps_taken
                 elif checkpoint.id == self.checkpoint_reached + 1:
                     self.checkpoint_reached = checkpoint.id
                     self.steps_without_progress = 0
+                    self.steps_at_last_checkpoint = self.steps_taken
+                elif checkpoint.id < self.checkpoint_reached:
+                    self.reverse_hits += 1

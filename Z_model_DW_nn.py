@@ -104,10 +104,22 @@ class DWNNModel:
             for _ in range(self.population_size)
         ]
 
-    def _fitness(self, element, track):
+    def _fitness(self, element, track, max_steps = 2000):
         checkpoints_per_lap = len(track.checkpoints)
-        total_progress = (element.car.lap_count * checkpoints_per_lap) + element.car.checkpoint_reached
-        return total_progress ** 1.5
+        raw_progress = (element.car.lap_count * checkpoints_per_lap) + element.car.checkpoint_reached
+
+        net_progress = raw_progress - (element.car.reverse_hits * 2)
+        if net_progress <= 0:
+            return 0.0
+
+        base_score = net_progress ** 1.5
+
+        ticks_used = max(1, element.car.steps_at_last_checkpoint)
+        avg_ticks_per_cp = ticks_used / raw_progress
+        pace_ratio = max(0.0, min(1.0, 1.0 - (avg_ticks_per_cp / max_steps)))
+        pace_bonus = base_score * 0.30 * pace_ratio
+
+        return base_score + pace_bonus
 
     def _select_elites(self, scored_elements, track):
         if self.elite_fraction <= 0 or not scored_elements:
@@ -122,7 +134,7 @@ class DWNNModel:
             elites.append(element)
         return elites
 
-    def evolve_population(self, elements, track):
+    def evolve_population(self, elements, track, max_steps = 2000):
         scored_elements = sorted(
             elements,
             key = lambda element: self._fitness(element, track), #takes the fitnes score to compare
@@ -131,7 +143,7 @@ class DWNNModel:
 
         breeding_pool = []
         for element in scored_elements:
-            score = self._fitness(element, track)
+            score = self._fitness(element, track, max_steps)
             if score > 0:
                 for _ in range(math.floor(score)):
                     breeding_pool.append(element)

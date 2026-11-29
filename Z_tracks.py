@@ -1,4 +1,5 @@
 import pygame
+import math
 from Z_checkpoint import Checkpoint
 
 
@@ -61,3 +62,26 @@ def load_track_2():
         
     ]
     return Track("assets/Z_RaceTrack2.png", checkpoints, start_pos = (160, 520), start_angle = 0, name = "Z_RaceTrack2")
+
+def load_track_3():
+    checkpoints = [
+        Checkpoint(600, 510, 20, 190, 1), 
+        Checkpoint(740, 510, 20, 190, 2), 
+        Checkpoint(880, 510, 20, 190, 3), 
+        Checkpoint(1005, 510, 20, 190, 4), 
+        Checkpoint(1005, 500, 120, 20, 5), 
+        Checkpoint(1005, 400, 120, 20, 6), 
+        Checkpoint(1005, 45, 20, 400, 7), 
+        Checkpoint(880, 45, 20, 400, 8), 
+        Checkpoint(740, 45, 20, 400, 9), 
+        Checkpoint(600, 45, 20, 400, 10), 
+        Checkpoint(491, 45, 20, 400, 11), 
+        Checkpoint(320, 45, 20, 400, 12), 
+        Checkpoint(186, 45, 20, 400, 13),  
+        Checkpoint(5, 400, 185, 20, 14), 
+        Checkpoint(5, 500, 185, 20, 15), 
+        Checkpoint(185, 510, 20, 190, 16), 
+        Checkpoint(320, 510, 20, 190, 17), 
+        Checkpoint(460, 510, 20, 190, 18), 
+    ]
+    return Track("assets/Z_RaceTrack3.png", checkpoints, start_pos = (550, 625), start_angle = math.pi / 2, name = "Z_RaceTrack3")

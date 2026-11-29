@@ -1,12 +1,12 @@
 import pygame
 import sys
-from Z_tracks import load_track_1, load_track_2
+from Z_tracks import load_track_1, load_track_2, load_track_3
 from Z_model_DW_nn import DWNNModel
 
 pygame.init()
 
 WIDTH, HEIGHT = 1080, 720
-TURNING_POWER = 1 #default should be 2.5
+TURNING_POWER = 1 #default was 2.5
 FPS = 60
 N_PER_MODEL = 300
 STEPS = 2000
@@ -15,7 +15,7 @@ TOTAL_GENERATIONS = 30
 
 # choose which models should race/train together
 ACTIVE_MODELS = ["DW"]
-ACTIVE_TRACKS = ["track1", "track2"]
+ACTIVE_TRACKS = ["track1", "track2", "track3"]
 
 def build_models(choices):
     models = []
@@ -37,6 +37,8 @@ def build_tracks(choices):
             tracks.append(load_track_1())
         elif choice == "track2":
             tracks.append(load_track_2())
+        elif choice == "track3":
+            tracks.append(load_track_3())
         else:
             raise ValueError(f"Unknown track choice: {choice}")
     if not tracks:
@@ -75,6 +77,7 @@ def check_for_car_collisions(models, track):
 
             element.car.update_position(track.mask)
             element.car.steps_without_progress += 1
+            element.car.steps_taken += 1
 
             if element.car.check_for_collision(track.mask) or element.car.steps_without_progress > 300:
                 element.car.is_alive = False
@@ -142,7 +145,7 @@ def main():
 
         train(STEPS, models, track, screen, clock)
         for model in models:
-            model.elements = model.evolve_population(model.elements, track)
+            model.elements = model.evolve_population(model.elements, track, max_steps = STEPS)
 
         print(
             f"[{track.name}] Gen {gen_idx + 1}/{TOTAL_GENERATIONS} "
