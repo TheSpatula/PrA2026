@@ -33,6 +33,19 @@ class DWNNElement:
         self.hidden2_weights = 0.10 * np.random.randn(hidden_neurons, 5)
         self.hidden2_biases = np.full((1, 5), random.uniform(0.01, 0.1))
 
+    def reset_for_track(self, track):
+        car_color = self.car.color
+        self.car = Car(
+            track.start_pos[0],
+            track.start_pos[1],
+            15,
+            30,
+            ray_count=self.car.sensor.ray_count,
+        )
+        self.car.angle = track.start_angle
+        self.car.color = car_color
+        self.car.surf.fill(self.car.color)
+
     def _feed_forward(self, inputs, weights, biases):
         return np.dot(inputs, weights) + biases
 
@@ -74,10 +87,11 @@ class DWNNElement:
         _mutate_weights(self.hidden2_biases)
 
 class DWNNModel:
-    def __init__(self, population_size = 300, hidden_neurons = 15, color = "WHITE"):
+    def __init__(self, population_size = 300, hidden_neurons = 15, color = "WHITE", elite_fraction = 0.05):
         self.population_size = population_size
         self.hidden_neurons = hidden_neurons
         self.color = color
+        self.elite_fraction = elite_fraction
 
     def generate_population(self, track):
         return [
@@ -90,13 +104,34 @@ class DWNNModel:
             for _ in range(self.population_size)
         ]
 
-    def _fitness(self, element):
-            return ((element.car.lap_count * 25) + element.car.checkpoint_reached) ** 1.5
+    def _fitness(self, element, track):
+        checkpoints_per_lap = len(track.checkpoints)
+        total_progress = (element.car.lap_count * checkpoints_per_lap) + element.car.checkpoint_reached
+        return total_progress ** 1.5
+
+    def _select_elites(self, scored_elements, track):
+        if self.elite_fraction <= 0 or not scored_elements:
+            return []
+
+        elite_count = max(1, int(self.population_size * self.elite_fraction))
+        elite_count = min(elite_count, len(scored_elements))
+
+        elites = []
+        for element in scored_elements[:elite_count]:
+            element.reset_for_track(track)
+            elites.append(element)
+        return elites
 
     def evolve_population(self, elements, track):
+        scored_elements = sorted(
+            elements,
+            key = lambda element: self._fitness(element, track), #takes the fitnes score to compare
+            reverse = True,
+        )
+
         breeding_pool = []
-        for element in elements:
-            score = self._fitness(element)
+        for element in scored_elements:
+            score = self._fitness(element, track)
             if score > 0:
                 for _ in range(math.floor(score)):
                     breeding_pool.append(element)
@@ -105,8 +140,9 @@ class DWNNModel:
             return self.generate_population(track)
         print(f"breeding pool size: {len(breeding_pool)}")
 
-        next_gen = []
-        for _ in range(self.population_size):
+        next_gen = self._select_elites(scored_elements, track) #whith population size of 300 and elite fraction = 0.05, this will add the top 15 cars from the previous gen
+
+        while len(next_gen) < self.population_size: # after we added the 15 elites (with population_size = 300 and elite_fraction = 0.05) we fill the rest with the bread and mutated children.
             parent1 = random.choice(breeding_pool)
             parent2 = random.choice(breeding_pool)
             child = parent1.breed(

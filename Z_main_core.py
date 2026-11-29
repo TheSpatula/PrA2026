@@ -10,10 +10,12 @@ TURNING_POWER = 1 #default should be 2.5
 FPS = 60
 N_PER_MODEL = 300
 STEPS = 2000
-GENERATIONS = 15
+GENERATIONS_PER_TRACK = 2
+TOTAL_GENERATIONS = 30
 
 # choose which models should race/train together
 ACTIVE_MODELS = ["DW"]
+ACTIVE_TRACKS = ["track1", "track2"]
 
 def build_models(choices):
     models = []
@@ -27,6 +29,24 @@ def build_models(choices):
     if not models:
         raise ValueError("ACTIVE_MODELS cannot be empty.")
     return models
+
+def build_tracks(choices):
+    tracks = []
+    for choice in choices:
+        if choice == "track1":
+            tracks.append(load_track_1())
+        elif choice == "track2":
+            tracks.append(load_track_2())
+        else:
+            raise ValueError(f"Unknown track choice: {choice}")
+    if not tracks:
+        raise ValueError("ACTIVE_TRACKS cannot be empty.")
+    return tracks
+
+def prepare_elements_for_track(models, track):
+    for model in models:
+        for element in model.elements:
+            element.reset_for_track(track)
 
 def update_all_cars(models):
     for model in models:
@@ -108,17 +128,26 @@ def main():
     pygame.display.set_caption("Multi-Model Race & Training")
     clock = pygame.time.Clock()
 
-    track1 = load_track_2()
+    tracks = build_tracks(ACTIVE_TRACKS)
     models = build_models(ACTIVE_MODELS)
 
+    current_track = tracks[0]
     for model in models:
-        model.elements = model.generate_population(track1)
+        model.elements = model.generate_population(current_track)
 
-    for generation in range(GENERATIONS):
-        train(STEPS, models, track1, screen, clock)
+    for gen_idx in range(TOTAL_GENERATIONS):
+        track = tracks[(gen_idx // GENERATIONS_PER_TRACK) % len(tracks)]
+
+        prepare_elements_for_track(models, track) # Reset car position/state for the active track while keeping trained weights
+
+        train(STEPS, models, track, screen, clock)
         for model in models:
-            model.elements = model.evolve_population(model.elements, track1)
-        print(f"Finished generation {generation + 1}/{GENERATIONS}")
+            model.elements = model.evolve_population(model.elements, track)
+
+        print(
+            f"[{track.name}] Gen {gen_idx + 1}/{TOTAL_GENERATIONS} "
+            f"(Block {(gen_idx % GENERATIONS_PER_TRACK) + 1}/{GENERATIONS_PER_TRACK})"
+        ) 
 
     pygame.quit()
     sys.exit()

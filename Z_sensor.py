@@ -3,7 +3,7 @@ import math
 from Z_utils import lerp
 
 class Sensor:
-    def __init__(self, car, ray_count = 7, ray_length = 250, ray_spread = math.pi):
+    def __init__(self, car, ray_count = 7, ray_length = 150, ray_spread = math.pi):
         self.car = car
         self.ray_count = ray_count
         self.ray_length = ray_length

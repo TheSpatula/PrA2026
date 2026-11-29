@@ -59,7 +59,7 @@ class Car:
         rotated = pygame.transform.rotozoom(self.surf, -math.degrees(self.angle), 1)
         rect = rotated.get_rect(center = (self.x, self.y))
         screen.blit(rotated, rect)
-        #self.sensor.draw(screen)
+        self.sensor.draw(screen)
 
     def check_for_collision(self, track_mask):
         rotated = pygame.transform.rotozoom(self.surf, -math.degrees(self.angle), 1)
