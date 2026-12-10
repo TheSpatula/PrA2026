@@ -4,7 +4,7 @@ from Z_checkpoint import Checkpoint
 
 
 class Track:
-    def __init__(self, image_path, checkpoints, start_pos=(50, 479), start_angle=0, name = ""):
+    def __init__(self, image_path, checkpoints, start_pos = (50, 479), start_angle = 0, name = ""):
         self.name = name or image_path
         self.image = pygame.image.load(image_path).convert_alpha()
         self.mask = pygame.mask.from_surface(self.image)
@@ -12,7 +12,7 @@ class Track:
         self.start_pos = start_pos
         self.start_angle = start_angle
 
-    def draw(self, screen, show_checkpoints=False):
+    def draw(self, screen, show_checkpoints = False):
         if show_checkpoints:
             for checkpoint in self.checkpoints:
                 checkpoint.draw(screen)
@@ -78,5 +78,21 @@ def load_track_3():
     return Track("assets/Z_RaceTrack3.png", checkpoints, start_pos = (550, 625), start_angle = math.pi / 2, name = "Z_RaceTrack3")
 
 def load_FinalRace():
-    checkpoints = []
+    checkpoints = [
+        Checkpoint(360, 615, 25, 110, 1),
+        Checkpoint(540, 610, 25, 110, 2),
+        Checkpoint(720, 615, 25, 110, 3),
+        Checkpoint(890, 560, 25, 120, 4),
+        Checkpoint(965, 420, 120, 25, 5),
+        Checkpoint(920, 280, 120, 25, 6),
+        Checkpoint(760, 250, 25, 120, 7),
+        Checkpoint(630, 310, 110, 25, 8),
+        Checkpoint(550, 170, 110, 25, 9),
+        Checkpoint(430, 290, 110, 25, 10),
+        Checkpoint(340, 160, 110, 25, 11),
+        Checkpoint(220, 280, 110, 25, 12),
+        Checkpoint(110, 330, 110, 25, 13),
+        Checkpoint(45, 470, 110, 25, 14),
+        Checkpoint(115, 615, 25, 110, 15),
+    ]
     return Track("assets/Z_FinalRaceTrack.png", checkpoints, start_pos = (200, 650), start_angle = 0, name = "Z_FinalRaceTrack")
