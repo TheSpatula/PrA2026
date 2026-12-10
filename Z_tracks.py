@@ -40,49 +40,40 @@ def load_track_1():
         Checkpoint(130, 613, 20, 100, 33), Checkpoint(10, 591, 130, 20, 34), 
         Checkpoint(10, 500, 100, 20, 35), 
     ]
-    return Track("assets/Z_RaceTrack1.png", checkpoints, start_pos = (50, 479), start_angle = 0, name = "Z_RaceTrack1")
+    return Track("assets/Z_RaceTrack1.png", checkpoints, start_pos = (70, 479), start_angle = 0, name = "Z_RaceTrack1")
 
 def load_track_2():
     checkpoints = [
-        Checkpoint(140, 429, 120, 20, 1), Checkpoint(150, 335, 120, 20, 2), 
-        Checkpoint(94, 266, 120, 20, 3), Checkpoint(42, 180, 120, 20, 4), 
-        Checkpoint(46, 119, 75, 20, 5), Checkpoint(116, 21, 20, 120, 6), 
-        Checkpoint(210, 85, 20, 120, 7), Checkpoint(305, 140, 20, 120, 8), 
-        Checkpoint(375, 50, 20, 150, 9), Checkpoint(440, 155, 20, 130, 10), 
-        Checkpoint(492, 231, 20, 120, 11), Checkpoint(547, 152, 20, 120, 12), 
-        Checkpoint(608, 207, 20, 120, 13), Checkpoint(623, 214, 120, 20, 14), 
-        Checkpoint(686, 86, 20, 90, 15), Checkpoint(777, 82, 20, 120, 16), 
-        Checkpoint(870, 103, 20, 120, 17), Checkpoint(890, 214, 120, 20, 18), 
-        Checkpoint(904, 310, 120, 20, 19), Checkpoint(856, 393, 120, 20, 20), 
-        Checkpoint(800, 457, 120, 20, 21), Checkpoint(751, 520, 120, 20, 22), 
-        Checkpoint(740, 533, 20, 120, 23), Checkpoint(672, 500, 20, 120, 24), 
-        Checkpoint(600, 500, 20, 120, 25), Checkpoint(530, 500, 20, 120, 26), 
-        Checkpoint(440, 500, 20, 120, 27), Checkpoint(340, 500, 20, 120, 28), 
-        Checkpoint(250, 520, 20, 120, 29), Checkpoint(100, 530, 160, 20, 30), 
+        Checkpoint(150, 335, 120, 20, 1), Checkpoint(94, 266, 120, 20, 2), 
+        Checkpoint(42, 180, 120, 20, 3), Checkpoint(46, 119, 75, 20, 4), 
+        Checkpoint(116, 21, 20, 120, 5), Checkpoint(210, 85, 20, 120, 6), 
+        Checkpoint(305, 140, 20, 120, 7), Checkpoint(375, 50, 20, 150, 8), 
+        Checkpoint(440, 155, 20, 130, 9), Checkpoint(492, 231, 20, 120, 10), 
+        Checkpoint(547, 152, 20, 120, 11), Checkpoint(608, 207, 20, 120, 12), 
+        Checkpoint(623, 214, 120, 20, 13), Checkpoint(686, 86, 20, 90, 14), 
+        Checkpoint(777, 82, 20, 120, 15), Checkpoint(870, 103, 20, 120, 16), 
+        Checkpoint(890, 214, 120, 20, 17), Checkpoint(904, 310, 120, 20, 18), 
+        Checkpoint(856, 393, 120, 20, 19), Checkpoint(800, 457, 120, 20, 20), 
+        Checkpoint(751, 520, 120, 20, 21), Checkpoint(740, 533, 20, 120, 22), 
+        Checkpoint(672, 500, 20, 120, 23), Checkpoint(600, 500, 20, 120, 24), 
+        Checkpoint(530, 500, 20, 120, 25), Checkpoint(440, 500, 20, 120, 26), 
+        Checkpoint(340, 500, 20, 120, 27), Checkpoint(250, 520, 20, 120, 28), 
+        Checkpoint(200, 490, 20, 120, 29), Checkpoint(100, 490, 160, 20, 30), 
         
     ]
-    return Track("assets/Z_RaceTrack2.png", checkpoints, start_pos = (160, 520), start_angle = 0, name = "Z_RaceTrack2")
+    return Track("assets/Z_RaceTrack2.png", checkpoints, start_pos = (210, 440), start_angle = math.pi / 6, name = "Z_RaceTrack2")
 
 def load_track_3():
     checkpoints = [
-        Checkpoint(600, 510, 20, 190, 1), 
-        Checkpoint(740, 510, 20, 190, 2), 
-        Checkpoint(880, 510, 20, 190, 3), 
-        Checkpoint(1005, 510, 20, 190, 4), 
-        Checkpoint(1005, 500, 120, 20, 5), 
-        Checkpoint(1005, 400, 120, 20, 6), 
-        Checkpoint(1005, 45, 20, 400, 7), 
-        Checkpoint(880, 45, 20, 400, 8), 
-        Checkpoint(740, 45, 20, 400, 9), 
-        Checkpoint(600, 45, 20, 400, 10), 
-        Checkpoint(491, 45, 20, 400, 11), 
-        Checkpoint(320, 45, 20, 400, 12), 
-        Checkpoint(186, 45, 20, 400, 13),  
-        Checkpoint(5, 400, 185, 20, 14), 
-        Checkpoint(5, 500, 185, 20, 15), 
-        Checkpoint(185, 510, 20, 190, 16), 
-        Checkpoint(320, 510, 20, 190, 17), 
-        Checkpoint(460, 510, 20, 190, 18), 
+        Checkpoint(600, 510, 20, 190, 1), Checkpoint(740, 510, 20, 190, 2), 
+        Checkpoint(880, 510, 20, 190, 3), Checkpoint(1005, 510, 20, 190, 4), 
+        Checkpoint(1005, 500, 120, 20, 5), Checkpoint(1005, 400, 120, 20, 6), 
+        Checkpoint(1005, 45, 20, 400, 7), Checkpoint(880, 45, 20, 400, 8), 
+        Checkpoint(740, 45, 20, 400, 9), Checkpoint(600, 45, 20, 400, 10), 
+        Checkpoint(491, 45, 20, 400, 11), Checkpoint(320, 45, 20, 400, 12), 
+        Checkpoint(186, 45, 20, 400, 13),  Checkpoint(5, 400, 185, 20, 14), 
+        Checkpoint(5, 500, 185, 20, 15), Checkpoint(185, 510, 20, 190, 16), 
+        Checkpoint(320, 510, 20, 190, 17), Checkpoint(460, 510, 20, 190, 18), 
     ]
     return Track("assets/Z_RaceTrack3.png", checkpoints, start_pos = (550, 625), start_angle = math.pi / 2, name = "Z_RaceTrack3")
 

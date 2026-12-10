@@ -178,7 +178,7 @@ class DWNNModel:
                 immigrants.append(immigrant)
             return immigrants
 
-    def evolve_population(self, elements, track, max_steps = 2000, immigrant_fraction = 0.08):
+    def evolve_population(self, elements, track, max_steps = 2000, immigrant_fraction = 0.05):
         scored_elements = sorted(
             elements,
             key = lambda element: self._fitness(element, track, max_steps), #takes the fitnes score to compare

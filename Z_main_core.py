@@ -1,6 +1,6 @@
 import pygame
 import sys
-from Z_tracks import load_track_1, load_track_2, load_track_3
+from Z_tracks import load_track_1, load_track_2, load_track_3, load_FinalRace
 from Z_model_DW_nn import DWNNModel
 
 pygame.init()
@@ -39,13 +39,15 @@ def build_tracks(choices):
             tracks.append(load_track_2())
         elif choice == "track3":
             tracks.append(load_track_3())
+        elif choice == "final":
+            tracks.append(load_FinalRace())
         else:
             raise ValueError(f"Unknown track choice: {choice}")
     if not tracks:
         raise ValueError("ACTIVE_TRACKS cannot be empty.")
     return tracks
 
-def prepare_elements_for_track(models, track, spatial_jitter = True):
+def prepare_elements_for_track(models, track, spatial_jitter = False):
     for model in models:
         for element in model.elements:
             element.reset_for_track(track, spatial_jitter)
@@ -117,7 +119,7 @@ def train(duration, models, track, screen, clock):
         timer -= 1
 
         screen.fill("BLACK")
-        track.draw(screen, show_checkpoints=True)
+        track.draw(screen, show_checkpoints = True)
         for model in models:
             for element in model.elements:
                 if element.car.is_alive:
