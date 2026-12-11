@@ -3,7 +3,7 @@ import math
 from Z_sensor import Sensor
 
 class Car:
-    def __init__(self, x, y, w = 15, h = 30, ray_count = 7, color = "WHITE"):
+    def __init__(self, x, y, w = 15, h = 30, ray_count = 7, ray_length = 150, color = "WHITE"):
         self.w = w
         self.h = h
         self.color = color
@@ -14,7 +14,7 @@ class Car:
         self.max_speed = 5
         self.friction = 0.05
 
-        self.sensor = Sensor(self, ray_count = ray_count)
+        self.sensor = Sensor(self, ray_count, ray_length)
         self.reset(x, y, angle = 0, color = color)
 
     def reset(self, x, y, angle = 0, color=None):

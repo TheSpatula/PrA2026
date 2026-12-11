@@ -48,12 +48,12 @@ class DWNNElement:
         self.hidden_neurons = hidden_neurons
         self.ray_count = ray_count
         self.input_size = ray_count + 1
-        self.output_size = 6
+        self.output_size = 5
         self.car_w = car_w
         self.car_h = car_h
         self.color = color
         self.allow_reverse = allow_reverse
-        self.car = Car(start_pos[0], start_pos[1], w = car_w, h = car_h, ray_count = ray_count, color = color)
+        self.car = Car(start_pos[0], start_pos[1], w = car_w, h = car_h, ray_count = ray_count, ray_length = 150, color = color)
         self.car.angle = start_angle
 
         if init_weights is not None:

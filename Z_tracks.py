@@ -4,13 +4,13 @@ from Z_checkpoint import Checkpoint
 
 
 class Track:
-    def __init__(self, image_path, checkpoints, start_pos = (50, 479), start_angle = 0, name = ""):
-        self.name = name or image_path
+    def __init__(self, image_path, checkpoints, start_pos, start_angle, name = ""):
         self.image = pygame.image.load(image_path).convert_alpha()
         self.mask = pygame.mask.from_surface(self.image)
         self.checkpoints = checkpoints
         self.start_pos = start_pos
         self.start_angle = start_angle
+        self.name = name
 
     def draw(self, screen, show_checkpoints = False):
         if show_checkpoints:

@@ -3,6 +3,7 @@ import sys
 import os
 from Z_tracks import load_track_1, load_track_2, load_track_3, load_FinalRace
 from Z_model_DW_nn import DWNNModel
+from Z_model_Gemini_nn import NeuroEvolutionModel
 
 pygame.init()
 
@@ -15,11 +16,11 @@ N_PER_MODEL = 300
 RAY_COUNT = 7
 STEPS = 2400
 STALL_LIMIT = 220
-GENERATIONS_PER_TRACK = 5
+GENERATIONS_PER_TRACK = 2
 TOTAL_GENERATIONS = 30
 TOTAL_RUNS = 3
 
-ACTIVE_MODELS = ["DW"]
+ACTIVE_MODELS = ["DW", "GEMINI"]
 ACTIVE_TRACKS = ["track1", "track2", "track3"]
 STATS_PY_FILE = "Z_simulation_stats.py"
 
@@ -29,6 +30,12 @@ MODEL_REGISTRY = {
         population_size = N_PER_MODEL,
         ray_count = RAY_COUNT,
         color = "WHITE",
+    ),
+    "GEMINI": lambda: NeuroEvolutionModel(
+        name = "Gemini",
+        population_size = N_PER_MODEL,
+        ray_count = RAY_COUNT,
+        color = "CYAN",
     ),
 }
 
